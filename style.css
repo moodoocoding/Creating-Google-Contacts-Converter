@@ -244,3 +244,8 @@ header p {
     from { opacity: 1; }
     to { opacity: 0; }
 }
+
+.actions-left {
+    display: flex;
+    gap: 1rem;
+}

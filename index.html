@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,6 +18,10 @@
         </header>
 
         <section class="grid-section">
+            <div class="bulk-label-container" style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                <input type="text" id="bulk-label-input" placeholder="일괄 적용할 라벨 입력 (예: 2026캠프)" style="flex: 1; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); background: transparent; color: var(--text-primary); font-family: inherit;">
+                <button id="bulk-label-btn" class="btn btn-secondary">일괄 적용</button>
+            </div>
             <div class="grid-header">
                 <div class="header-cell">이름 (Name)</div>
                 <div class="header-cell">연락처 (Phone)</div>
@@ -28,10 +33,17 @@
             </div>
             
             <div class="actions-row">
-                <button id="add-row-btn" class="btn btn-secondary">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                    행 추가
-                </button>
+                <div class="actions-left">
+                    <button id="add-row-btn" class="btn btn-secondary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        행 추가
+                    </button>
+                    <input type="file" id="upload-file" accept=".csv, .xlsx, .xls" style="display: none;">
+                    <button id="upload-btn" class="btn btn-secondary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        엑셀 업로드
+                    </button>
+                </div>
                 <button id="download-btn" class="btn btn-primary">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                     CSV 다운로드
